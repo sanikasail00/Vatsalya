@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vatsalya AI - Setup Instructions</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FFF5F7 0%, #FFE4E9 50%, #FFF0F5 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 24px rgba(234, 134, 234, 0.2);
+        }
+        h1 {
+            color: #C89FFF;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        h2 {
+            color: #FF9EC6;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        h3 {
+            color: #8B4789;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #9B8A99;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        .step {
+            background: linear-gradient(135deg, #F8E8FF 0%, #FFE8F5 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border-left: 4px solid #FFB5D8;
+        }
+        code {
+            background: #2d2d2d;
+            color: #7FE6C8;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        .code-block {
+            background: #2d2d2d;
+            color: #7FE6C8;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+        .warning {
+            background: #FFE8ED;
+            border-left: 4px solid #FF8FA3;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .success {
+            background: #E8F9F3;
+            border-left: 4px solid #7FE6C8;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        ul, ol {
+            margin-left: 25px;
+            line-height: 1.8;
+        }
+        a {
+            color: #FF9EC6;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        a:hover {
+            color: #C89FFF;
+            text-decoration: underline;
+        }
+        .checklist {
+            list-style-type: none;
+            margin-left: 0;
+        }
+        .checklist li {
+            padding: 8px 0;
+        }
+        .checklist li::before {
+            content: "☐ ";
+            color: #FFB5D8;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFB5D8 0%, #FF9EC6 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: transform 0.3s;
+            box-shadow: 0 4px 12px rgba(255, 158, 198, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 158, 198, 0.4);
+        }
+        .center {
+            text-align: center;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💝 Vatsalya AI Setup</h1>
+        <p class="subtitle">Follow these steps to run your beautiful maternal care platform</p>
+
+        <div class="warning">
+            <strong>⚠️ Before You Start:</strong>
+            <p>You need to complete the setup steps below. The application won't work without MongoDB and proper configuration!</p>
+        </div>
+
+        <h2>📋 Prerequisites</h2>
+        <div class="step">
+            <h3>1. Fix PowerShell Execution Policy</h3>
+            <p>Open PowerShell <strong>as Administrator</strong> and run:</p>
+            <div class="code-block">Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</div>
+            <p>Type <code>Y</code> and press Enter.</p>
+        </div>
+
+        <div class="step">
+            <h3>2. Install MongoDB</h3>
+            <p><strong>Download:</strong> <a href="https://www.mongodb.com/try/download/community" target="_blank">MongoDB Community Server</a></p>
+            <ul>
+                <li>Choose Windows, Latest Version, MSI package</li>
+                <li>Run installer → Select "Complete"</li>
+                <li>✅ Check "Install MongoDB as a Service"</li>
+                <li>✅ Check "Install MongoDB Compass" (optional)</li>
+                <li>Click Install and wait</li>
+            </ul>
+            <p><strong>Alternative:</strong> Use <a href="https://www.mongodb.com/cloud/atlas/register" target="_blank">MongoDB Atlas</a> (cloud, free, no installation)</p>
+        </div>
+
+        <h2>🚀 Running the Application</h2>
+
+        <div class="step">
+            <h3>Step 1: Install Backend Dependencies</h3>
+            <p>Open PowerShell in the project folder:</p>
+            <div class="code-block">cd Vatsalya-AI-main\backend<br>npm install</div>
+        </div>
+
+        <div class="step">
+            <h3>Step 2: Seed Database</h3>
+            <div class="code-block">npm run seed</div>
+            <p>You should see: "✅ Database seeded successfully!"</p>
+        </div>
+
+        <div class="step">
+            <h3>Step 3: Start Backend Server</h3>
+            <div class="code-block">npm run dev</div>
+            <div class="success">
+                <strong>✅ Backend running!</strong> Keep this window open.
+                <br>You should see: "🚀 Vatsalya AI Server running on port 5000"
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>Step 4: Start Frontend (New Window)</h3>
+            <p>Open a <strong>NEW</strong> PowerShell window:</p>
+            <div class="code-block">cd Vatsalya-AI-main<br>npx http-server -p 3000</div>
+            <div class="success">
+                <strong>✅ Frontend running!</strong> Keep this window open too.
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>Step 5: Open in Browser</h3>
+            <p>Go to: <a href="http://localhost:3000" target="_blank">http://localhost:3000</a></p>
+        </div>
+
+        <div class="center">
+            <a href="http://localhost:5000/api/health" class="btn" target="_blank">🔧 Check Backend Health</a>
+            <a href="http://localhost:3000" class="btn" target="_blank">🚀 Open Vatsalya AI</a>
+        </div>
+
+        <h2>✅ Final Checklist</h2>
+        <ul class="checklist">
+            <li>MongoDB installed and running</li>
+            <li>Backend dependencies installed (npm install)</li>
+            <li>Database seeded (npm run seed)</li>
+            <li>Backend running on port 5000</li>
+            <li>Frontend running on port 3000</li>
+            <li>Browser open to http://localhost:3000</li>
+            <li>Beautiful pink/lavender UI visible!</li>
+        </ul>
+
+        <h2>🔧 Troubleshooting</h2>
+        <div class="step">
+            <h3>MongoDB not running?</h3>
+            <p>Check status:</p>
+            <div class="code-block">Get-Service MongoDB</div>
+            <p>Start it:</p>
+            <div class="code-block">net start MongoDB</div>
+        </div>
+
+        <div class="step">
+            <h3>Port already in use?</h3>
+            <div class="code-block">netstat -ano | findstr :5000<br>taskkill /PID &lt;PID&gt; /F</div>
+        </div>
+
+        <div class="step">
+            <h3>Need more help?</h3>
+            <p>Check these files in the project folder:</p>
+            <ul>
+                <li><strong>RUN_ME_FIRST.md</strong> - Detailed instructions</li>
+                <li><strong>INSTALL_MONGODB.md</strong> - MongoDB installation guide</li>
+                <li><strong>QUICKSTART.md</strong> - Quick start guide</li>
+                <li><strong>SETUP.md</strong> - Complete documentation</li>
+            </ul>
+        </div>
+
+        <div class="center" style="margin-top: 40px;">
+            <h2>🎉 Ready to Start!</h2>
+            <p style="color: #9B8A99; margin: 20px 0;">Once everything is running, you'll have a beautiful maternal & infant care platform with real-time monitoring, risk assessment, and personalized recommendations!</p>
+            <p style="font-size: 2rem;">💝👶🏥</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,561 @@
+/* =========================
+   Vatsalya AI - Maternity Themed UI
+   Beautiful, nurturing design for maternal & infant care
+   Soft pastels, warm colors, and gentle animations
+   ========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+/* Base fade-in animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { 
+    animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; 
+}
+
+/* Gentle pulse animation for active elements */
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+/* Floating animation for decorative elements */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Shimmer effect for cards */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+/* -------------------------
+   Maternity Color Palette
+   ------------------------- */
+:root {
+  /* Soft pastel backgrounds */
+  --bg-primary: linear-gradient(135deg, #FFF5F7 0%, #FFE4E9 50%, #FFF0F5 100%);
+  --bg-secondary: linear-gradient(135deg, #F8E8FF 0%, #FFE8F5 100%);
+  
+  /* Text colors */
+  --text-primary: #4A1942; /* Deep plum for headers */
+  --text-secondary: #8B4789; /* Medium purple for subheadings */
+  --text-body: #5A4555; /* Warm gray for body text */
+  --text-light: #9B8A99; /* Light gray for secondary text */
+  
+  /* Card colors */
+  --bg-card: #FFFFFF;
+  --card-border: rgba(234, 184, 234, 0.3);
+  --card-shadow: rgba(234, 134, 234, 0.08);
+  
+  /* Accent colors - maternal theme */
+  --accent-pink: #FF9EC6; /* Soft pink */
+  --accent-rose: #FFB5D8; /* Rose pink */
+  --accent-lavender: #D9A8FF; /* Lavender */
+  --accent-peach: #FFD4B8; /* Peach */
+  --accent-mint: #B8E6D5; /* Mint green */
+  --accent-purple: #C89FFF; /* Soft purple */
+  
+  /* Status colors */
+  --color-safe: #7FE6C8; /* Mint green for safe/stable */
+  --color-warning: #FFB86F; /* Peach for warnings */
+  --color-alert: #FF8FA3; /* Coral pink for alerts */
+  --color-success: #A8E6CF; /* Soft green for success */
+  
+  /* Shadows and effects */
+  --shadow-sm: 0 2px 8px rgba(234, 134, 234, 0.12);
+  --shadow-md: 0 4px 16px rgba(234, 134, 234, 0.15);
+  --shadow-lg: 0 8px 24px rgba(234, 134, 234, 0.2);
+  --shadow-xl: 0 12px 32px rgba(234, 134, 234, 0.25);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-body);
+  font-family: 'Poppins', 'Quicksand', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Decorative background patterns */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(255, 182, 216, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(217, 168, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(184, 230, 213, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Beautiful Typography */
+h1, h2, h3, h4 {
+  color: var(--text-primary) !important;
+  font-family: 'Quicksand', 'Poppins', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { 
+  font-size: 2rem; 
+  background: linear-gradient(135deg, #C89FFF 0%, #FF9EC6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+h3 { font-size: 1.5rem; color: var(--text-secondary) !important; }
+h4 { font-size: 1.25rem; }
+
+.text-gray-900,
+.text-gray-800 {
+  color: var(--text-primary) !important;
+}
+
+.text-gray-500,
+.text-gray-600,
+.text-gray-700 {
+  color: var(--text-body) !important;
+}
+
+/* Card text styling */
+.bg-white.p-6.rounded-lg.shadow-lg.border,
+.bg-white.p-6.rounded-lg.shadow-lg.border * {
+    color: var(--text-body) !important;
+}
+
+.bg-gray-50.text-center.flex.items-center.justify-center * {
+    color: var(--text-body) !important;
+}
+
+/* -------------------------
+   Disclaimer Modal - Maternal Themed
+   ------------------------- */
+.disclaimer-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 182, 216, 0.3);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.disclaimer-modal-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.disclaimer-modal {
+    background: linear-gradient(135deg, #FFFFFF 0%, #FFF9FC 100%);
+    color: var(--text-body);
+    padding: 3rem;
+    border-radius: 24px;
+    max-width: 550px;
+    text-align: center;
+    box-shadow: var(--shadow-xl);
+    border: 2px solid var(--card-border);
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.disclaimer-modal-overlay.visible .disclaimer-modal {
+    transform: scale(1) translateY(0);
+}
+
+.disclaimer-modal-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #FF9EC6 0%, #D9A8FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.disclaimer-modal-text {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    color: var(--text-body);
+}
+
+.disclaimer-modal-btn {
+    background: linear-gradient(135deg, #FFB5D8 0%, #FF9EC6 100%);
+    color: white;
+    font-weight: bold;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    border: none;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    font-family: 'Quicksand', sans-serif;
+    letter-spacing: 0.03em;
+}
+
+.disclaimer-modal-btn:hover {
+    background: linear-gradient(135deg, #FF9EC6 0%, #FF8BB8 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* -------------------------
+   Beautiful Card Design
+   ------------------------- */
+.bg-white.p-6.rounded-lg.shadow-lg.border {
+  background: var(--bg-card);
+  border: 2px solid var(--card-border);
+  box-shadow: var(--shadow-md);
+  border-radius: 20px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-white.p-6.rounded-lg.shadow-lg.border::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 182, 216, 0.3),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.bg-white.p-6.rounded-lg.shadow-lg.border:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--accent-lavender);
+}
+
+.bg-white.p-6.rounded-lg.shadow-lg.border:hover::before {
+  left: 100%;
+}
+
+.bg-gray-50.text-center.flex.items-center.justify-center {
+  background: linear-gradient(135deg, #FFF9FC 0%, #FFF5F9 100%);
+  border: 2px dashed var(--card-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  min-height: 200px;
+}
+
+/* -------------------------
+   Elegant Navigation
+   ------------------------- */
+nav {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 2px solid rgba(234, 184, 234, 0.2);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  z-index: 100;
+}
+
+#nav-tabs {
+  position: relative;
+  display: flex;
+  gap: 8px;
+}
+
+/* Navigation tabs with maternal theme */
+.nav-tab {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--text-light) !important;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-family: 'Quicksand', sans-serif;
+  letter-spacing: 0.02em;
+  border: 2px solid transparent;
+}
+
+.nav-tab:hover {
+  background: linear-gradient(135deg, rgba(255, 182, 216, 0.1) 0%, rgba(217, 168, 255, 0.1) 100%);
+  color: var(--text-secondary) !important;
+  transform: translateY(-2px);
+}
+
+/* ACTIVE TAB: beautiful gradient */
+.nav-tab.bg-blue-600 {
+    background: linear-gradient(135deg, #FFB5D8 0%, #D9A8FF 100%) !important;
+    color: white !important;
+    font-weight: 700;
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: var(--shadow-md);
+    animation: gentlePulse 3s infinite ease-in-out;
+}
+
+.nav-tab.active-tab {
+    background: linear-gradient(135deg, #FFB5D8 0%, #D9A8FF 100%) !important;
+    color: white !important;
+    font-weight: 700;
+}
+
+/* -------------------------
+   Beautiful Interactive Buttons
+   ------------------------- */
+button, .print-btn {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  font-weight: 600;
+  font-family: 'Quicksand', sans-serif;
+  letter-spacing: 0.03em;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+button:active, .print-btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Maternal themed button colors */
+.bg-blue-600 { 
+  background: linear-gradient(135deg, #FFB5D8 0%, #FF9EC6 100%) !important; 
+  color: white !important; 
+}
+
+.bg-blue-600:hover {
+  background: linear-gradient(135deg, #FF9EC6 0%, #FF8BB8 100%) !important;
+}
+
+.bg-green-600 { 
+  background: linear-gradient(135deg, #B8E6D5 0%, #A8E6CF 100%) !important; 
+  color: var(--text-primary) !important; 
+}
+
+.bg-green-600:hover {
+  background: linear-gradient(135deg, #A8E6CF 0%, #98D6BF 100%) !important;
+}
+
+.bg-purple-600 { 
+  background: linear-gradient(135deg, #D9A8FF 0%, #C89FFF 100%) !important; 
+  color: white !important; 
+}
+
+.bg-purple-600:hover {
+  background: linear-gradient(135deg, #C89FFF 0%, #B88FEF 100%) !important;
+}
+
+.bg-gray-600 {
+  background: linear-gradient(135deg, #FFD4B8 0%, #FFB86F 100%) !important;
+  color: white !important;
+}
+
+.bg-gray-600:hover {
+  background: linear-gradient(135deg, #FFB86F 0%, #FFA85F 100%) !important;
+}
+
+/* Beautiful Chat Window */
+#ai-chat-window {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF9FC 100%);
+  border: 2px solid var(--card-border);
+  box-shadow: var(--shadow-xl);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.p-2.rounded-lg {
+  background: linear-gradient(135deg, #F8E8FF 0%, #FFE8F5 100%);
+  color: var(--text-body);
+  box-shadow: var(--shadow-sm);
+}
+
+.self-end {
+  background: linear-gradient(135deg, #FFB5D8 0%, #FF9EC6 100%) !important;
+  color: white !important;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Floating chat button */
+#open-chat-btn {
+  background: linear-gradient(135deg, #B8E6D5 0%, #A8E6CF 100%);
+  box-shadow: var(--shadow-lg);
+  animation: float 3s ease-in-out infinite;
+}
+
+#open-chat-btn:hover {
+  transform: scale(1.15) !important;
+  box-shadow: var(--shadow-xl);
+}
+
+/* -------------------------
+   Final Adjustments & Maternal Touches
+   ------------------------- */
+
+/* Input fields with maternal theme */
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  border: 2px solid var(--card-border) !important;
+  border-radius: 12px !important;
+  transition: all 0.3s ease !important;
+  font-family: 'Poppins', sans-serif !important;
+  background: white !important;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent-lavender) !important;
+  box-shadow: 0 0 0 3px rgba(217, 168, 255, 0.1) !important;
+  outline: none !important;
+}
+
+/* Checkboxes with maternal theme */
+input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--card-border);
+  border-radius: 6px;
+  cursor: pointer;
+  accent-color: var(--accent-lavender);
+}
+
+/* Footer styling */
+footer {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 249, 252, 0.9) 100%);
+  border-top: 2px solid var(--card-border);
+  color: var(--text-light);
+  backdrop-filter: blur(8px);
+}
+
+/* Status badges with maternal colors */
+.bg-green-100 {
+  background: linear-gradient(135deg, #E8F9F3 0%, #D4F4E8 100%) !important;
+}
+
+.text-green-800 {
+  color: #2D8A5E !important;
+}
+
+.bg-red-100 {
+  background: linear-gradient(135deg, #FFE8ED 0%, #FFD4DD 100%) !important;
+}
+
+.text-red-800 {
+  color: #C84A66 !important;
+}
+
+.bg-blue-50 {
+  background: linear-gradient(135deg, #F0E8FF 0%, #E8DEFF 100%) !important;
+}
+
+.border-blue-200 {
+  border-color: rgba(217, 168, 255, 0.3) !important;
+}
+
+.text-blue-700 {
+  color: var(--text-secondary) !important;
+}
+
+.bg-green-50 {
+  background: linear-gradient(135deg, #E8F9F3 0%, #DDF5EC 100%) !important;
+}
+
+.border-green-200 {
+  border-color: rgba(184, 230, 213, 0.4) !important;
+}
+
+.text-green-700 {
+  color: #2D8A5E !important;
+}
+
+/* Beautiful scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(135deg, #FFF5F9 0%, #FFE8F5 100%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #FFB5D8 0%, #D9A8FF 100%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #FF9EC6 0%, #C89FFF 100%);
+}
+
+/* Loading animation */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Icon colors */
+i[data-lucide] {
+  color: var(--accent-lavender);
+}
+
+/* Disable transitions for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
