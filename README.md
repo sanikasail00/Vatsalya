@@ -219,33 +219,13 @@ git push heroku main
 
 ---
 
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome!
-
-Feel free to check [issues page](https://github.com/yourusername/vatsalya-ai/issues).
-
----
-
-## 📄 License
-
-This project is [MIT](LICENSE) licensed.
-
----
-
 ## 🙏 Acknowledgments
 
 - Built with ❤️ for maternal and infant healthcare
 - Designed to support mothers and babies worldwide
 - Inspired by the need for accessible healthcare technology
 
----
 
-## 📞 Contact & Support
-
-For questions or support:
-- Create an issue in the repository
-- Email: support@vatsalya-ai.com (placeholder)
 
 ---
 
